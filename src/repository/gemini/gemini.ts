@@ -93,3 +93,27 @@ export async function generateGeminiResponseFromDocument(
     return { string: "", Error: error as Error };
   }
 }
+
+export async function generateGeminiConversation(conversation: any): Promise<{
+  string: string;
+  Error: Error | null;
+}> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const geminiModel = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
+  if (!apiKey) {
+    return { string: "", Error: new Error("GEMINI_API_KEY is not defined") };
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+
+  try {
+    const response = await ai.models.generateContent({
+      model: geminiModel,
+      contents: conversation,
+    });
+    return { string: response.text || "", Error: null };
+  } catch (error) {
+    return { string: "", Error: error as Error };
+  }
+}

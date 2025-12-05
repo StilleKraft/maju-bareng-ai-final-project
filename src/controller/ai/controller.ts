@@ -1,7 +1,8 @@
 import {
+  generateGeminiConversation,
   generateGeminiResponse,
   generateGeminiResponseFromMedia,
-} from "../../repository/gemini/gemini";
+} from "../../repository/gemini/gemini.ts";
 
 interface AiInterface {
   /**
@@ -31,6 +32,14 @@ interface AiInterface {
     base64Image: string,
     mimeType: string
   ) => Promise<string>;
+
+  /**
+   * Generate text using the Gemini API from a conversation.
+   * @param conversation - The conversation to send to the Gemini API.
+   * @returns A promise that resolves to the generated text.
+   * @throws An error if the Gemini API request fails.
+   */
+  ConversationChat: (conversation: any) => Promise<string>;
 }
 
 export class AiController implements AiInterface {
@@ -66,6 +75,21 @@ export class AiController implements AiInterface {
           base64Image,
           mimeType
         );
+        if (Error) {
+          console.error("Gemini API Error:", Error);
+          throw Error;
+        }
+        return string;
+      default:
+        return "";
+    }
+  }
+
+  async ConversationChat(conversation: any): Promise<string> {
+    switch (this.LLModel) {
+      case "gemini-ai":
+        const { string, Error } =
+          await generateGeminiConversation(conversation);
         if (Error) {
           console.error("Gemini API Error:", Error);
           throw Error;

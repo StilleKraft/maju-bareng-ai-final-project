@@ -1,5 +1,5 @@
 import { Router } from "express";
-import aiRouter from "./ai/route";
+import chatRouter from "./chat/route.ts";
 
 const router = Router();
 
@@ -8,6 +8,6 @@ router.get("/ping", (req, res) => {
 });
 
 // AI Routes
-router.use("/", aiRouter);
+router.use("/", chatRouter);
 
 export default router;

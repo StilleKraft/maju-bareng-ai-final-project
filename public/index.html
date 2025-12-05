@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chatbot</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        #chat-box { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
+        .message { margin-bottom: 10px; padding: 8px; border-radius: 5px; }
+        .user-message { background-color: #e1f5fe; text-align: right; }
+        .bot-message { background-color: #f1f8e9; text-align: left; }
+        .bot-message p { margin: 5px 0; }
+        .bot-message pre { background-color: #e0e0e0; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        .bot-message code { font-family: monospace; background-color: #e0e0e0; padding: 2px 4px; border-radius: 3px; }
+        .bot-message ul, .bot-message ol { margin: 5px 0; padding-left: 20px; }
+        form { display: flex; gap: 10px; }
+        input { flex: 1; padding: 8px; }
+        button { padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <h1>Chat with Gemini</h1>
+    <div id="chat-box"></div>
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type a message..." required>
+        <button type="submit">Send</button>
+    </form>
+    <script src="script.js"></script>
+</body>
+</html>
