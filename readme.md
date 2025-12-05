@@ -4,8 +4,8 @@ This project is an Express.js service that integrates with Google's Gemini AI.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- [npm](https://www.npmjs.com/)
+- [Node.js](https://nodejs.org/) (v18 or higher is **required**)
+- [pnpm](https://pnpm.io/) (recommended) or npm
 
 ## Installation
 
@@ -36,10 +36,23 @@ This project is an Express.js service that integrates with Google's Gemini AI.
 To run the server in development mode with hot-reloading (using `nodemon` and `ts-node`):
 
 ```bash
+pnpm dev
+# or
 npm run dev
 ```
 
 The server will start at `http://localhost:3000`.
+
+### Web Interface
+
+Once the server is running, you can access the Chatbot Web Interface by opening your browser and navigating to:
+
+**`http://localhost:3000`**
+
+**Features:**
+- **Interactive Chat:** Chat directly with the Gemini AI.
+- **Markdown Support:** The AI responses are rendered using Markdown (supports code blocks, tables, lists, bold text, etc.).
+- **Responsive Design:** Basic responsive layout for mobile and desktop.
 
 ### Production Build
 

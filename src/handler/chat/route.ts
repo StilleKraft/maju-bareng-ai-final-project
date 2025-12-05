@@ -3,7 +3,7 @@ import multer from "multer";
 
 const router = Router();
 
-import { AiController } from "../../controller/ai/controller";
+import { AiController } from "../../controller/ai/controller.ts";
 
 const aiController = new AiController("gemini-ai");
 const upload = multer();
@@ -147,4 +147,31 @@ router.post(
   }
 );
 
+// for chat api
+router.post("/chat", async (req, res) => {
+  const { conversation } = req.body;
+
+  if (!conversation) {
+    return res.status(400).json({ message: "Conversation is required" });
+  }
+
+  try {
+    if (!Array.isArray(conversation)) {
+      return res.status(400).json({ message: "Messages must be an array" });
+    }
+
+    const content = conversation.map(({ role, content }: any) => {
+      console.log(role, content);
+      return {
+        role,
+        parts: [{ text: content }],
+      };
+    });
+
+    const response = await aiController.ConversationChat(content);
+    return res.status(200).json({ output: response });
+  } catch (error: any) {
+    return res.status(500).json({ message: error.message });
+  }
+});
 export default router;
