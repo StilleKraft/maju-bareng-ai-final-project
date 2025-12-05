@@ -213,6 +213,49 @@ Generate text/transcript based on an audio file and a text prompt.
     -   **Code:** 400 Bad Request (if audio is missing or incorrect file type)
     -   **Code:** 500 Internal Server Error
 
+### 6. Chat (Conversation)
+
+Generate a response based on a multi-turn conversation history.
+
+-   **URL:** `/chat`
+-   **Method:** `POST`
+-   **Headers:**
+    -   `Content-Type: application/json`
+-   **Body:**
+
+    ```json
+    {
+      "conversation": [
+        {
+          "role": "user",
+          "content": "Hello, who are you?"
+        },
+        {
+          "role": "model",
+          "content": "I am a large language model, trained by Google."
+        },
+        {
+          "role": "user",
+          "content": "What can you do?"
+        }
+      ]
+    }
+    ```
+
+-   **Success Response:**
+    -   **Code:** 200 OK
+    -   **Content:**
+
+        ```json
+        {
+          "output": "I can answer your questions, translate languages, write different kinds of creative content..."
+        }
+        ```
+
+-   **Error Response:**
+    -   **Code:** 400 Bad Request (if conversation is missing or not an array)
+    -   **Code:** 500 Internal Server Error
+
 ## Project Structure
 
 -   `src/app.ts`: Express app configuration.
